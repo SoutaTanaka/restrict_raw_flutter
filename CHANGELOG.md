@@ -1,3 +1,8 @@
+## 0.2.2
+
+- Fix: Widen analyzer plugin dependency constraints to support newer Dart
+  analyzer plugin managers while preserving Dart 3.10 compatibility.
+
 ## 0.2.1
 
 - Fix: Resolved all lint warnings (added documentation, fixed line lengths, cascade invocations, sorted dependencies)
