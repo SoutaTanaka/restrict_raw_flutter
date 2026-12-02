@@ -9,17 +9,26 @@ on:
 jobs:
   analyze:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - flutter-version: "3.38.5"
+            analyzer-version: "9.0.0"
+          - flutter-version: "3.47.8"
+            analyzer-version: "13.3.0"
+          - flutter-version: "3.47.8"
+            analyzer-version: "14.7.0"
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.38.5"
+          flutter-version: ${{ matrix.flutter-version }}
           channel: "stable"
 
       - name: Install dependencies
-        run: flutter pub get
+        run: flutter pub add 'analyzer:${{ matrix.analyzer-version }}'
 
       - name: Install example dependencies
         working-directory: example
@@ -33,4 +42,3 @@ jobs:
 
       - name: Run tests
         run: dart test
-
