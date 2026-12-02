@@ -1,3 +1,9 @@
+## Unreleased
+
+- Fix: Support analyzer 13 and 14 with compatible analysis server plugin,
+  analyzer plugin, and analyzer testing dependencies while preserving
+  Dart 3.10 compatibility.
+
 ## 0.2.2
 
 - Fix: Widen analyzer plugin dependency constraints to support newer Dart
